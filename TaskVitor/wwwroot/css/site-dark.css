@@ -117,8 +117,88 @@ a:hover {
     transition: transform var(--transition-fast);
 }
 
-.navbar-brand:hover img {
-    transform: scale(1.1);
+/* ======= Custom Brand Logo ======= */
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.brand-logo::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 10px;
+    background: var(--gradient-primary);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.navbar-brand:hover .brand-logo::before {
+    opacity: 1;
+}
+
+.brand-initials {
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 0.875rem;
+    letter-spacing: -0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand:hover .brand-logo {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: var(--shadow-md);
+}
+
+.navbar-brand strong {
+    font-size: 1.1rem;
+    letter-spacing: -0.25px;
+}
+
+/* ======= Responsive Brand ======= */
+@media (max-width: 768px) {
+    .navbar-brand strong {
+        font-size: 1rem;
+    }
+    
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+        margin-right: 0.5rem;
+    }
+    
+    .brand-initials {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand strong {
+        display: none;
+    }
+    
+    .brand-logo::after {
+        content: 'GTV';
+        position: absolute;
+        bottom: -2px;
+        right: -1px;
+        font-size: 0.5rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 600;
+    }
 }
 
 .nav-link {
@@ -147,6 +227,7 @@ a:hover {
     box-shadow: var(--shadow-lg);
     padding: 0.5rem;
     margin-top: 0.5rem;
+    z-index: 1050;
 }
 
 .dropdown-item {
@@ -335,7 +416,49 @@ a:hover {
 }
 
 .table tbody tr:hover {
-    background-color: rgba(59, 130, 246, 0.05);
+    background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+.table tbody tr:hover td {
+    color: var(--text-primary) !important;
+}
+
+.table tbody tr:hover .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* ======= Better Hover States ======= */
+.table tbody tr:hover .btn {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.table tbody tr .btn {
+    opacity: 0.8;
+    transition: all var(--transition-fast);
+}
+
+/* Melhor contraste em links */
+.table tbody tr:hover a {
+    color: var(--accent-blue) !important;
+}
+
+/* Hover melhorado para cards */
+.cliente-card:hover .card-title,
+.projeto-card:hover .card-title,
+.responsavel-card:hover .card-title {
+    color: var(--accent-blue) !important;
+}
+
+/* Estados de hover para text-muted em geral */
+*:hover .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Melhoria nos dropdowns */
+.table tbody tr:hover .dropdown-toggle {
+    border-color: var(--accent-blue);
+    background-color: rgba(59, 130, 246, 0.1);
 }
 
 /* ======= Forms ======= */
@@ -526,6 +649,12 @@ a:hover {
     color: #111 !important;
 }
 
+.badge.bg-secondary {
+    background: #6c757d !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
 /* ======= Alerts ======= */
 .alert {
     border-radius: 12px;
@@ -652,9 +781,18 @@ a:hover {
 
 /* ======= Container Enhancements ======= */
 .container-fluid.dashboard-container {
-    padding: 2rem 1rem;
-    max-width: 1400px;
-    margin: 0 auto;
+    padding: 2rem 2rem;
+    max-width: 100%;
+    margin: 0;
+    width: 100%;
+}
+
+/* Container específico para views com layout expandido */
+.container-fluid[style*="max-width: none"] {
+    padding: 2rem 2rem;
+    max-width: 100% !important;
+    margin: 0 !important;
+    width: 100% !important;
 }
 
 /* ======= Dashboard Specific Enhancements ======= */
@@ -721,7 +859,6 @@ a:hover {
 
 /* ======= Stats Cards Improvements ======= */
 .dashboard-card:nth-child(1) .card-body::before {
-    content: '📊';
     position: absolute;
     top: 1rem;
     right: 1rem;
@@ -730,7 +867,6 @@ a:hover {
 }
 
 .dashboard-card:nth-child(2) .card-body::before {
-    content: '🏆';
     position: absolute;
     top: 1rem;
     right: 1rem;
@@ -739,7 +875,6 @@ a:hover {
 }
 
 .dashboard-card:nth-child(3) .card-body::before {
-    content: '🚀';
     position: absolute;
     top: 1rem;
     right: 1rem;
@@ -1176,4 +1311,22 @@ button:focus-visible,
 
 .border {
     border-color: var(--border-primary) !important;
+}
+
+/* ======= Notificações Dropdown - Z-index Fix ======= */
+#notificacoesDropdown + .dropdown-menu,
+.dropdown-menu.dropdown-menu-end {
+    z-index: 1055 !important;
+    position: absolute !important;
+}
+
+/* Garantir que navbar tenha z-index menor que dropdowns */
+.navbar {
+    z-index: 1030 !important;
+}
+
+/* Garantir que conteúdo principal fique atrás dos dropdowns */
+main, .container, .container-fluid, .row, .col,
+.card, .card-body, .table-responsive {
+    z-index: auto !important;
 }

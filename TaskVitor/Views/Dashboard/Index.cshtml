@@ -16,18 +16,28 @@
 					Período: <strong>@Model.DataInicio.ToString("dd/MM/yyyy")</strong> até <strong>@Model.DataFim.ToString("dd/MM/yyyy")</strong>
 				</p>
 			</div>
-			<div class="col-md-6 text-md-end">
-				<form method="get" class="d-flex justify-content-md-end align-items-center">
-					<label for="dataInicio" class="me-2 mb-0 fw-semibold">Início:</label>
-					<input type="date" id="dataInicio" name="dataInicio" value="@Model.DataInicio.ToString("yyyy-MM-dd")" class="form-control me-3" />
-
-					<label for="dataFim" class="me-2 mb-0 fw-semibold">Fim:</label>
-					<input type="date" id="dataFim" name="dataFim" value="@Model.DataFim.ToString("yyyy-MM-dd")" class="form-control me-3" />
-
-					<button type="submit" class="btn btn-primary">
-						<i class="bi bi-funnel me-2"></i>Filtrar
-					</button>
-				</form>
+			<div class="col-md-6">
+				<div class="card dashboard-card p-3">
+					<form method="get" class="row g-3 align-items-end">
+						<div class="col-lg-4 col-md-6">
+							<label for="dataInicio" class="form-label fw-semibold">
+								<i class="bi bi-calendar-date me-1"></i>Data Início
+							</label>
+							<input type="date" id="dataInicio" name="dataInicio" value="@Model.DataInicio.ToString("yyyy-MM-dd")" class="form-control" />
+						</div>
+						<div class="col-lg-4 col-md-6">
+							<label for="dataFim" class="form-label fw-semibold">
+								<i class="bi bi-calendar-date me-1"></i>Data Fim
+							</label>
+							<input type="date" id="dataFim" name="dataFim" value="@Model.DataFim.ToString("yyyy-MM-dd")" class="form-control" />
+						</div>
+						<div class="col-lg-4 col-md-12">
+							<button type="submit" class="btn btn-primary w-100">
+								<i class="bi bi-funnel me-2"></i>Filtrar
+							</button>
+						</div>
+					</form>
+				</div>
 			</div>
 		</div>
 	</div>
