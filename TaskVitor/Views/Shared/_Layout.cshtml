@@ -11,21 +11,65 @@
         /* Pequeno ajuste para badge sobre o sino */
         .nav-link .badge {
             font-size: 0.65rem;
+            position: relative;
+            top: -2px;
+            animation: pulse 2s infinite;
+        }
+        
+        @@keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Loading indicator global */
+        .page-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            transform: translateX(-100%);
+            animation: loading-slide 2s ease-in-out infinite;
+            z-index: 9999;
+        }
+        
+        @@keyframes loading-slide {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Smooth page transitions */
+        main {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @@keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container-fluid">
                 <!-- Logo -->
                 <a class="navbar-brand" asp-area="" asp-controller="Tarefas" asp-action="Index">
                     <img src="https://img.icons8.com/ios-filled/50/ffffff/task.png"
-                         alt="Logo" width="32" height="32">
+                         alt="TaskVitor" width="32" height="32">
+                    <strong>TaskVitor</strong>
                 </a>
 
                 <!-- Botão Mobile -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
                     <span class="navbar-toggler-icon"></span>
                 </button>
@@ -36,52 +80,55 @@
                         <!-- Dashboard -->
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
-                                <i class="bi bi-clipboard-data-fill me-1"></i> Dashboard
+                                <i class="bi bi-speedometer2 me-2"></i>Dashboard
                             </a>
                         </li>
 
                         <!-- Tarefas -->
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Tarefas" asp-action="Index">
-                                <i class="bi bi-list-task me-1"></i> Tarefas
+                                <i class="bi bi-check2-square me-2"></i>Tarefas
                             </a>
                         </li>
 
                         <!-- Lembretes -->
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Lembretes" asp-action="Index">
-                                <i class="bi bi-list-task me-1"></i> Lembretes
+                                <i class="bi bi-alarm me-2"></i>Lembretes
                             </a>
                         </li>
 
-                        <!-- Cadastros -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="cadastroDropdown" role="button"
-                               data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-folder-fill me-1"></i> Cadastros
+                        <!-- Separador visual -->
+                        <li class="nav-item">
+                            <div class="navbar-divider"></div>
+                        </li>
+
+                        <!-- Clientes -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Clientes" asp-action="Index">
+                                <i class="bi bi-building me-2"></i>Clientes
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="cadastroDropdown">
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Classificacoes" asp-action="Index">
-                                        <i class="bi bi-tags-fill me-1"></i> Classificações
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Clientes" asp-action="Index">
-                                        <i class="bi bi-people-fill me-1"></i> Clientes
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Responsaveis" asp-action="Index">
-                                        <i class="bi bi-person-badge-fill me-1"></i> Responsáveis
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" asp-controller="Projetos" asp-action="Index">
-                                        <i class="bi bi-briefcase-fill me-1"></i> Projetos
-                                    </a>
-                                </li>
-                            </ul>
+                        </li>
+
+                        <!-- Projetos -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Projetos" asp-action="Index">
+                                <i class="bi bi-kanban me-2"></i>Projetos
+                            </a>
+                        </li>
+
+                        <!-- Responsáveis -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Responsaveis" asp-action="Index">
+                                <i class="bi bi-person-workspace me-2"></i>Responsáveis
+                            </a>
+                        </li>
+
+                        <!-- Classificações -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Classificacoes" asp-action="Index">
+                                <i class="bi bi-bookmark-star me-2"></i>Classificações
+                            </a>
                         </li>
                     </ul>
 
@@ -96,8 +143,8 @@
         </nav>
     </header>
 
-    <div class="container-fluid mt-3">
-        <main role="main" class="pb-3">
+    <div class="container-fluid dashboard-container">
+        <main role="main" class="pb-5">
             @RenderBody()
         </main>
     </div>

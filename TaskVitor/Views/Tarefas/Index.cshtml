@@ -1,45 +1,60 @@
 ﻿@model IEnumerable<TaskVitor.Models.Tarefa>
 
-<div class="container-fluid dashboard-container">
-	<h2 class="dashboard-title">📋 Tarefas</h2>
+<div class="container-fluid px-4" style="max-width: none;">
+	<div class="row">
+		<div class="col-12">
+			<h2 class="dashboard-title">
+				<i class="bi bi-check2-square me-3"></i>Tarefas
+			</h2>
 
-	<!-- ======= Card de Filtros ======= -->
-	<div class="card dashboard-card mb-4 p-3">
-		<form method="get" class="row g-3 align-items-end">
-			<div class="col-auto">
-				<label for="dataInicio" class="form-label">De</label>
-				<input type="date" id="dataInicio" name="dataInicio" class="form-control" value="@ViewBag.DataInicio" />
+			<!-- ======= Card de Filtros ======= -->
+			<div class="card dashboard-card mb-4 p-4">
+				<form method="get" class="row g-3 align-items-end">
+					<div class="col-lg-3 col-md-4 col-sm-6">
+						<label for="dataInicio" class="form-label fw-semibold">Data de Início</label>
+						<input type="date" id="dataInicio" name="dataInicio" class="form-control" value="@ViewBag.DataInicio" />
+					</div>
+					<div class="col-lg-3 col-md-4 col-sm-6">
+						<label for="dataFim" class="form-label fw-semibold">Data de Fim</label>
+						<input type="date" id="dataFim" name="dataFim" class="form-control" value="@ViewBag.DataFim" />
+					</div>
+					<div class="col-lg-2 col-md-4 col-sm-6">
+						<button type="submit" class="btn btn-primary w-100">
+							<i class="bi bi-search me-2"></i>Buscar
+						</button>
+					</div>
+					<div class="col-lg-4 col-md-12 d-flex justify-content-end align-items-end">
+						<a asp-controller="Tarefas" asp-action="Create" class="btn btn-success">
+							<i class="bi bi-plus-circle me-2"></i>Nova Tarefa
+						</a>
+					</div>
+				</form>
 			</div>
-			<div class="col-auto">
-				<label for="dataFim" class="form-label">Até</label>
-				<input type="date" id="dataFim" name="dataFim" class="form-control" value="@ViewBag.DataFim" />
-			</div>
-			<div class="col-auto">
-				<button type="submit" class="btn btn-primary">Buscar</button>
-			</div>
-		</form>
-	</div>
-
-	<!-- ======= Botão de Nova Tarefa ======= -->
-	<div class="mb-3 d-flex justify-content-end">
-		<a asp-controller="Tarefas" asp-action="Create" class="btn btn-success">
-			<i class="bi bi-plus-lg me-1"></i> Nova Tarefa
-		</a>
+		</div>
 	</div>
 
 	<!-- ======= Grupos por Dia da Semana ======= -->
-	@foreach (var grupo in Model.GroupBy(t => t.Data.DayOfWeek).OrderByDescending(g => g.Key))
-	{
-		var nomeDia = System.Globalization.CultureInfo
-		.GetCultureInfo("pt-BR")
-		.DateTimeFormat
-		.GetDayName(grupo.Key);
+	<div class="row">
+		<div class="col-12">
+			@foreach (var grupo in Model.GroupBy(t => t.Data.DayOfWeek).OrderByDescending(g => g.Key))
+			{
+				var nomeDia = System.Globalization.CultureInfo
+				.GetCultureInfo("pt-BR")
+				.DateTimeFormat
+				.GetDayName(grupo.Key);
 
-		<div class="card dashboard-card mb-4 p-3">
-			<h4 class="mb-3 text-primary text-uppercase">@nomeDia</h4>
-
-			<div class="table-responsive">
-				<table class="table table-dark table-striped table-hover align-middle mb-0">
+				<div class="card dashboard-card mb-4">
+					<div class="card-header bg-transparent border-bottom-0 py-3">
+						<h4 class="mb-0 text-gradient fw-bold text-uppercase d-flex align-items-center">
+							<i class="bi bi-calendar-event me-2"></i>@nomeDia
+							<span class="badge bg-secondary ms-2">
+								<i class="bi bi-check-square me-1"></i>@grupo.Count() tarefas
+							</span>
+						</h4>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive">
+							<table class="table table-hover align-middle mb-0">
 					<thead>
 						<tr>
 							<th></th>
@@ -150,7 +165,10 @@
 				</table>
 			</div>
 		</div>
+	</div>
 	}
+		</div>
+	</div>
 </div>
 
 @section Scripts {

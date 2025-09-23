@@ -1,7 +1,9 @@
 ﻿@model IEnumerable<TaskVitor.Models.Lembrete>
 
 <div class="container-fluid dashboard-container">
-	<h2 class="dashboard-title mb-4">📌 Lembretes</h2>
+	<h2 class="dashboard-title mb-4">
+		<i class="bi bi-alarm me-3"></i>Lembretes
+	</h2>
 
 	<!-- Filtros -->
 	<div class="row mb-3">
@@ -21,7 +23,7 @@
 		</div>
 		<div class="col-md-4 text-end">
 			<a asp-action="Create" class="btn btn-success btn-sm">
-				<i class="bi bi-plus-lg me-1"></i> Novo Lembrete
+				<i class="bi bi-alarm-fill me-1"></i> Novo Lembrete
 			</a>
 		</div>
 	</div>

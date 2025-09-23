@@ -1,29 +1,135 @@
 ﻿@model IEnumerable<TaskVitor.Models.Cliente>
 
-<h2 class="mb-4">Clientes</h2>
+<div class="container-fluid px-4" style="max-width: none;">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="dashboard-title">
+                <i class="bi bi-building me-3"></i>Clientes
+            </h2>
 
-<a asp-action="Create" class="btn btn-success mb-3">
-    <i class="bi bi-plus-lg me-1"></i> Novo Cliente
-</a>
+            <!-- ======= Card de Filtros ======= -->
+            <div class="card dashboard-card mb-4 p-4">
+                <form method="get" class="row g-3 align-items-end" id="filtrosForm">
+                    <div class="col-lg-4 col-md-6">
+                        <label for="nome" class="form-label fw-semibold">
+                            <i class="bi bi-person-search me-1"></i>Buscar por Nome
+                        </label>
+                        <input type="text" id="nome" name="nome" class="form-control" 
+                               placeholder="Digite o nome do cliente..." value="@ViewBag.Nome" />
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="status" class="form-label fw-semibold">
+                            <i class="bi bi-funnel me-1"></i>Status
+                        </label>
+                        <select id="status" name="status" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="true" selected="@(ViewBag.Status == "true")">Ativos</option>
+                            <option value="false" selected="@(ViewBag.Status == "false")">Inativos</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search me-2"></i>Filtrar
+                        </button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 d-flex justify-content-end align-items-end">
+                        <a asp-action="Create" class="btn btn-success">
+                            <i class="bi bi-building-add me-2"></i>Novo Cliente
+                        </a>
+                    </div>
+                </form>
+            </div>
 
-<table class="table table-dark table-striped table-hover">
-    <thead>
-        <tr>
-            <th>Nome</th>
-            <th style="width: 180px;">Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Nome</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary me-1">
-                        <i class="bi bi-pencil"></i> Editar
+            <!-- ======= Grid de Cards ======= -->
+            <div class="row g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card dashboard-card h-100 cliente-card" data-nome="@item.Nome.ToLower()">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="cliente-avatar">
+                                        <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center">
+                                            @item.Nome.Substring(0, Math.Min(2, item.Nome.Length)).ToUpper()
+                                        </div>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary" type="button" 
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id">
+                                                    <i class="bi bi-pencil me-2"></i>Editar
+                                                </a>
+                                            </li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li>
+                                                <a class="dropdown-item text-warning" href="#" onclick="toggleStatus(@item.Id, false)">
+                                                    <i class="bi bi-pause-circle me-2"></i>Desativar
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="cliente-info flex-grow-1">
+                                    <h5 class="card-title text-truncate mb-2" title="@item.Nome">
+                                        @item.Nome
+                                    </h5>
+                                    <div class="cliente-stats text-muted small">
+                                        <div class="d-flex align-items-center mb-1">
+                                            <i class="bi bi-kanban me-2"></i>
+                                            <span>0 projetos ativos</span>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <i class="bi bi-list-check me-2"></i>
+                                            <span>0 tarefas pendentes</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="cliente-actions mt-3 d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                       class="btn btn-primary btn-sm flex-fill">
+                                        <i class="bi bi-pencil me-1"></i>Editar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-building-add display-1 text-muted"></i>
+                    </div>
+                    <h4 class="text-muted">Nenhum cliente encontrado</h4>
+                    <p class="text-muted">Comece adicionando seu primeiro cliente.</p>
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-building-add me-2"></i>Adicionar Cliente
                     </a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializa filtros específicos para clientes
+            initializeFilters();
+            
+            // Auto-focus no campo de busca
+            const nameInput = document.getElementById('nome');
+            if (nameInput && !nameInput.value) {
+                nameInput.focus();
+            }
+        });
+    </script>
+}
